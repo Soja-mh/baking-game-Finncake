@@ -1,0 +1,175 @@
+body {
+  margin: 0;
+  text-align: center;
+  font-family: sans-serif;
+  background: url("img/kitchen_bg.jpg") center/cover;
+}
+
+h2 {
+  margin: 12px 0;
+}
+
+#stage {
+  width: 520px;
+  height: 420px;
+  margin: 20px auto;
+  background: rgba(255,255,255,0.9);
+  border-radius: 14px;
+  position: relative;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+#bowl {
+  width: 360px;
+  height: 220px;
+  background: radial-gradient(ellipse at 50% 30%, #fff 0%, #faf5f0 40%, #f3e8da 70%);
+  border-radius: 50% 50% 38% 38% / 60% 60% 40% 40%;
+  position: absolute;
+  bottom: 24px;
+  left: calc(50% - 180px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18), inset 0 -12px 24px rgba(0,0,0,0.06);
+}
+
+#batter { position:absolute; left:50%; top:48%; transform:translate(-50%,-10%); width:82%; height:46%; background: linear-gradient(#f6e2c9,#f0d2b3); border-radius:45% 45% 50% 50%; box-shadow: inset 0 -8px 18px rgba(0,0,0,0.08); }
+
+#mixer {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  font-size: 32px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mixing {
+  animation: shake 0.6s linear infinite;
+}
+
+@keyframes shake {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg); }
+  50% { transform: rotate(0deg); }
+  75% { transform: rotate(8deg); }
+  100% { transform: rotate(0deg); }
+}
+
+#ingredients img,
+#toppings img {
+  width: 48px;
+  margin: 8px;
+  cursor: grab;
+  user-select: none;
+}
+
+#kitchen {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 8px 18px 40px;
+  position: relative;
+}
+
+#leftPanel, #rightPanel {
+  width: 200px;
+}
+
+#leftPanel #recipe {
+  background: rgba(255,255,255,0.9);
+  padding: 8px;
+  border-radius: 8px;
+  text-align: left;
+}
+
+#leftPanel .emojiList { font-size: 22px; cursor: pointer; display:flex; gap:8px; flex-wrap:wrap }
+
+#leftPanel #ingredients { margin-top: 12px; display:flex; flex-direction:column; gap:12px; align-items:flex-start; }
+#leftPanel #ingredients img { width:112px; cursor:pointer }
+
+/* hide ingredientsBar (we'll scatter ingredients on the counter instead) */
+#ingredientsBar { display: none }
+
+#rightPanel h4 { margin: 4px 0; }
+
+#shelf { background: rgba(255,255,255,0.95); padding: 8px; border-radius: 8px; }
+
+/* toppings tray 样式：多层托盘（格子） */
+.tray { display:flex; flex-direction:column; gap:8px }
+.tray-row { display:flex; gap:8px; justify-content:flex-start }
+.tray img { width:84px; border-radius:8px; box-shadow:0 6px 14px rgba(0,0,0,0.14); cursor:grab }
+
+/* stage 内 emoji 漂浮效果 */
+.floating-emoji {
+  position: absolute;
+  font-size: 34px;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.22));
+  animation: floaty 6s linear infinite;
+  z-index: 60;
+}
+
+@keyframes floaty {
+  0% { transform: translateY(0) scale(1); opacity: 1 }
+  50% { transform: translateY(-14px) scale(1.06); opacity: .9 }
+  100% { transform: translateY(0) scale(1); opacity: 1 }
+}
+
+#bakeBtn,
+#downloadBtn {
+  margin: 8px;
+}
+
+.topping {
+  position: absolute;
+  width: 84px;
+  cursor: grab;
+}
+
+/* footer controls bottom */
+#controls { position: fixed; left: 0; right: 0; bottom: 8px; display:flex; justify-content:center }
+#controlsInner { background: rgba(255,255,255,0.95); padding:10px 18px; border-radius:18px; box-shadow:0 8px 20px rgba(0,0,0,0.12) }
+#controls button { margin: 0 8px; padding:8px 14px; border-radius:8px; cursor:pointer }
+
+/* cake style */
+#cake { width:260px; position:absolute; bottom:20px; left:calc(50% - 130px) }
+
+/* start screen (full-screen cover) */
+#startScreen { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:#000; z-index:9999; flex-direction:column }
+#startImage { width:100%; height:100%; object-fit:cover; display:block }
+#startControls { position:absolute; bottom:8%; display:flex; gap:12px }
+#startBtn { padding:12px 20px; border-radius:12px; font-size:18px; background:rgba(255,255,255,0.9); border:none }
+
+.draggable-emoji {
+  position: absolute;
+  font-size: 28px;
+  cursor: grab;
+}
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 220, 230, 0.95);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-size: 18px;
+}
+
+.bar {
+  width: 200px;
+  height: 6px;
+  background: #fff;
+  margin-top: 12px;
+}
+
+.bar div {
+  height: 100%;
+  width: 0;
+  background: #333;
+  animation: load 4s linear forwards;
+}
+
+@keyframes load {
+  to { width: 100%; }
+}

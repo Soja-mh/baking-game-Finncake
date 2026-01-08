@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Finn Cake Baking Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>Finn Cake</h2>
+
+<div id="kitchen">
+  <aside id="leftPanel">
+    <div id="recipe">
+      <h3>Recipe</h3>
+      <ul id="recipeList"></ul>
+    </div>
+    <div id="emojiPanel">
+      <h4>Emojis</h4>
+      <div class="emojiList">
+        <span class="emoji-btn">🪽</span>
+        <span class="emoji-btn">✨</span>
+        <span class="emoji-btn">🍬</span>
+        <span class="emoji-btn">🍥</span>
+        <span class="emoji-btn">🎀</span>
+      </div>
+    </div>
+    <div id="ingredients">
+      <h4>Ingredients</h4>
+      <div class="left-ings">
+        <img src="img/ingredients/butter.png" alt="butter">
+        <img src="img/ingredients/egg.png" alt="egg">
+        <img src="img/ingredients/flour.png" alt="flour">
+        <img src="img/ingredients/sugar.png" alt="sugar">
+      </div>
+    </div>
+  </aside>
+
+  <main id="stage">
+    <div id="bowl"><div id="batter"></div></div>
+    <div id="mixer">Mix</div>
+    <!-- 烤箱视觉占位（不放按钮） -->
+    <div id="oven" aria-hidden="true"></div>
+  </main>
+
+  <!-- ingredients bar under stage (horizontal) -->
+  <div id="ingredientsBar">
+    <img src="img/ingredients/butter.png" alt="butter" data-name="butter">
+    <img src="img/ingredients/egg.png" alt="egg" data-name="egg">
+    <img src="img/ingredients/flour.png" alt="flour" data-name="flour">
+    <img src="img/ingredients/sugar.png" alt="sugar" data-name="sugar">
+  </div>
+
+  <aside id="rightPanel">
+    <h4>Toppings Tray</h4>
+    <div id="shelf">
+      <div id="toppings" class="tray">
+        <div class="tray-row">
+          <img src="img/toppings/chocolate.png">
+          <img src="img/toppings/grape.png">
+          <img src="img/toppings/icecream.png">
+        </div>
+        <div class="tray-row">
+          <img src="img/toppings/puding.png">
+          <img src="img/toppings/strawberry.png">
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- 底部控制，移动到页面底部以免被截图包含 -->
+<footer id="controls">
+  <div id="controlsInner">
+    <button id="bakeBtn" disabled>BAKE</button>
+    <button id="downloadBtn">mm, try it!</button>
+  </div>
+</footer>
+
+<!-- Start screen -->
+<div id="startScreen">
+  <img src="img/%20Start.png" alt="Start" id="startImage">
+  <audio id="startAudio" src="Start.bgm.MP3" loop></audio>
+  <div id="startControls">
+    <button id="startBtn">Start Baking</button>
+  </div>
+</div>
+
+<div id="overlay">
+  <div>baking…（＾_＾）</div>
+  <div class="bar"><div></div></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
