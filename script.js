@@ -212,47 +212,87 @@ emojiButtons.forEach(btn => {
 function makeElementDraggable(el) {
   el.style.position = 'absolute';
   el.style.touchAction = 'none';
-  // More robust drag: compute offsets from bounding rect to avoid tiny moves
-  let dragging = false;
+  el.style.transformOrigin = '50% 50%';
+
+  // pointer-based drag + multi-touch pinch-to-zoom
+  const activePointers = new Map();
+  let isDragging = false;
   let startPointerX = 0, startPointerY = 0;
   let startElemLeft = 0, startElemTop = 0;
-  const parentRect = stage.getBoundingClientRect();
+  let initialPinchDistance = 0;
+  let startScale = 1;
+  if (!el._scale) el._scale = 1;
+
+  function getDistance(p1, p2) {
+    const dx = p2.x - p1.x;
+    const dy = p2.y - p1.y;
+    return Math.hypot(dx, dy);
+  }
 
   el.addEventListener('pointerdown', e => {
     e.preventDefault();
-    dragging = true;
     el.setPointerCapture(e.pointerId);
-    startPointerX = e.clientX;
-    startPointerY = e.clientY;
-    const rect = el.getBoundingClientRect();
-    startElemLeft = rect.left - parentRect.left;
-    startElemTop = rect.top - parentRect.top;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (activePointers.size === 1) {
+      // start single-finger drag
+      const pr = stage.getBoundingClientRect();
+      const rect = el.getBoundingClientRect();
+      startPointerX = e.clientX;
+      startPointerY = e.clientY;
+      startElemLeft = rect.left - pr.left;
+      startElemTop = rect.top - pr.top;
+      isDragging = true;
+    } else if (activePointers.size === 2) {
+      // start pinch
+      const pts = Array.from(activePointers.values());
+      initialPinchDistance = getDistance(pts[0], pts[1]);
+      startScale = el._scale || 1;
+      isDragging = false;
+    }
   });
 
   window.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    const dx = e.clientX - startPointerX;
-    const dy = e.clientY - startPointerY;
-    el.style.left = (startElemLeft + dx) + 'px';
-    el.style.top = (startElemTop + dy) + 'px';
+    if (!activePointers.has(e.pointerId)) return;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (activePointers.size === 1 && isDragging) {
+      const p = activePointers.values().next().value;
+      const dx = p.x - startPointerX;
+      const dy = p.y - startPointerY;
+      el.style.left = (startElemLeft + dx) + 'px';
+      el.style.top = (startElemTop + dy) + 'px';
+    }
+
+    if (activePointers.size === 2) {
+      const pts = Array.from(activePointers.values());
+      const dist = getDistance(pts[0], pts[1]);
+      if (initialPinchDistance > 0) {
+        let factor = dist / initialPinchDistance;
+        let newScale = startScale * factor;
+        newScale = Math.min(Math.max(newScale, 0.3), 4);
+        el._scale = newScale;
+        el.style.transform = `scale(${newScale})`;
+      }
+    }
   });
 
   window.addEventListener('pointerup', e => {
-    if (!dragging) return;
-    dragging = false;
+    if (activePointers.has(e.pointerId)) activePointers.delete(e.pointerId);
+    if (activePointers.size === 0) {
+      isDragging = false;
+      initialPinchDistance = 0;
+    }
   });
 
-  // wheel to scale
-  let scale = 1;
+  // wheel to scale (desktop)
   el.addEventListener('wheel', ev => {
     ev.preventDefault();
-    scale += ev.deltaY * -0.0015;
-    scale = Math.min(Math.max(scale, 0.3), 4);
-    // preserve translate if any
-    const prev = el.style.transform || '';
-    // remove previous scale
-    const newTransform = prev.replace(/scale\([^)]*\)/, '').trim();
-    el.style.transform = `${newTransform} scale(${scale})`;
+    let s = el._scale || 1;
+    s += ev.deltaY * -0.0015;
+    s = Math.min(Math.max(s, 0.3), 4);
+    el._scale = s;
+    el.style.transform = `scale(${s})`;
   });
 }
 

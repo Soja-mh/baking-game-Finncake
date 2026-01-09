@@ -126,9 +126,9 @@ h2 {
 }
 
 /* footer controls bottom */
-#controls { position: fixed; left: 0; right: 0; bottom: 8px; display:flex; justify-content:center }
-#controlsInner { background: rgba(255,255,255,0.95); padding:10px 18px; border-radius:18px; box-shadow:0 8px 20px rgba(0,0,0,0.12) }
-#controls button { margin: 0 8px; padding:8px 14px; border-radius:8px; cursor:pointer }
+#controls { position: fixed; left: 0; right: 0; bottom: 12px; display:flex; justify-content:center; pointer-events: auto }
+#controlsInner { background: rgba(255,255,255,0.95); padding:12px 20px; border-radius:18px; box-shadow:0 8px 20px rgba(0,0,0,0.12); max-width: 96%; width: 560px }
+#controls button { margin: 0 8px; padding:10px 16px; border-radius:10px; cursor:pointer; font-weight:600 }
 
 /* cake style */
 #cake { width:260px; position:absolute; bottom:20px; left:calc(50% - 130px) }
@@ -172,4 +172,23 @@ h2 {
 
 @keyframes load {
   to { width: 100%; }
+}
+
+/* touch target & responsive enhancements appended */
+.topping, .draggable-emoji, #finalCake {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@media (max-width: 700px) {
+  #stage { width: 92vw; height: 56vh; margin: 12px auto; }
+  #controls { bottom: 26px; }
+  #controlsInner { padding:18px 20px; border-radius:16px; width: 92%; }
+  #controls button { padding: 14px 22px; font-size:20px; min-width:120px; }
+  #leftPanel { width: 110px; }
+  #rightPanel { width: 110px; }
+  #mixer { font-size: 20px; right: 8px; top: 8px }
+  #leftPanel #ingredients img, .tray img { width: 96px; }
+  #startBtn { padding:14px 22px; font-size:20px }
 }
